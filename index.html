@@ -1,0 +1,2667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enock Odongo | Network Engineer & Cybersecurity Specialist</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== CSS RESET & GLOBAL STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-color: #0a192f; /* Deep Navy Blue */
+            --secondary-color: #172a45; /* Dark Blue */
+            --accent-color: #d4af37; /* Muted Gold */
+            --accent-light: #f0d97a;
+            --dark-bg: #020c1b; /* Dark Charcoal */
+            --text-color: #e6f1ff;
+            --text-light: #8892b0;
+            --light-bg: #f8f9fa;
+            --card-bg: rgba(23, 42, 69, 0.7);
+            --border-radius: 8px;
+            --box-shadow: 0 10px 30px rgba(2, 12, 27, 0.7);
+            --transition: all 0.3s ease;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        h1, h2, h3, h4, h5 {
+            font-weight: 600;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+        
+        h1 {
+            font-size: 3.5rem;
+        }
+        
+        h2 {
+            font-size: 2.5rem;
+            position: relative;
+            display: inline-block;
+            margin-bottom: 2.5rem;
+        }
+        
+        h2:after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 4px;
+            background: var(--accent-color);
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        h3 {
+            font-size: 1.8rem;
+        }
+        
+        p {
+            margin-bottom: 1.2rem;
+            color: var(--text-light);
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        section {
+            padding: 100px 0;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            background-color: transparent;
+            color: var(--accent-color);
+            border: 2px solid var(--accent-color);
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        
+        .btn:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.2), transparent);
+            transition: 0.5s;
+            z-index: -1;
+        }
+        
+        .btn:hover:before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            background-color: rgba(212, 175, 55, 0.1);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-primary {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--accent-light);
+            border-color: var(--accent-light);
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-title h2 {
+            margin: 0 auto;
+        }
+        
+        .section-title h2:after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* ===== NETWORK NODE BACKGROUND ANIMATION ===== */
+        #network-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.3;
+        }
+        
+        /* ===== HEADER & NAVIGATION ===== */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(10, 25, 47, 0.95);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(2, 12, 27, 0.7);
+            transition: var(--transition);
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+        
+        .logo span {
+            color: var(--text-color);
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav ul li {
+            margin-left: 2.5rem;
+        }
+        
+        nav ul li a {
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+        }
+        
+        nav ul li a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--accent-color);
+            bottom: 0;
+            left: 0;
+            transition: var(--transition);
+        }
+        
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+        
+        nav ul li a:hover:after {
+            width: 100%;
+        }
+        
+        nav ul li a.active {
+            color: var(--accent-color);
+        }
+        
+        nav ul li a.active:after {
+            width: 100%;
+        }
+        
+        .hamburger {
+            display: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--accent-color);
+        }
+        
+        /* ===== HERO SECTION ===== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 100px;
+        }
+        
+        .hero-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .hero-text h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+        
+        .hero-text h1 span {
+            color: var(--accent-color);
+        }
+        
+        .hero-text .title {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            color: var(--text-light);
+            font-family: 'Roboto Mono', monospace;
+        }
+        
+        .hero-text .tagline {
+            font-size: 1.2rem;
+            margin-bottom: 2.5rem;
+            color: var(--text-light);
+        }
+        
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        
+        .hero-visual {
+            position: relative;
+        }
+        
+        .profile-container {
+            position: relative;
+            width: 350px;
+            height: 350px;
+            margin: 0 auto;
+        }
+        
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid var(--accent-color);
+            box-shadow: var(--box-shadow);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .profile-img-placeholder {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: 5px solid var(--accent-color);
+            box-shadow: var(--box-shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--accent-color);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .floating-element {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid var(--accent-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: var(--accent-color);
+            z-index: 1;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .floating-element:nth-child(2) {
+            top: 20px;
+            right: 30px;
+            animation-delay: 1s;
+            background: rgba(23, 42, 69, 0.7);
+        }
+        
+        .floating-element:nth-child(3) {
+            bottom: 40px;
+            left: 10px;
+            animation-delay: 2s;
+        }
+        
+        .floating-element:nth-child(4) {
+            bottom: 80px;
+            right: 10px;
+            animation-delay: 3s;
+            background: rgba(23, 42, 69, 0.7);
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+        
+        .video-placeholder {
+            width: 100%;
+            max-width: 500px;
+            height: 300px;
+            margin: 3rem auto 0;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: 2px solid var(--accent-color);
+            border-radius: var(--border-radius);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--box-shadow);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .video-placeholder:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(100%);
+            }
+        }
+        
+        .video-placeholder i {
+            font-size: 4rem;
+            color: var(--accent-color);
+            z-index: 2;
+        }
+        
+        /* ===== QUICK SKILLS SECTION ===== */
+        .quick-skills {
+            background-color: rgba(2, 12, 27, 0.7);
+            padding: 80px 0;
+        }
+        
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        
+        .skill-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid transparent;
+            cursor: pointer;
+        }
+        
+        .skill-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .skill-card i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1.5rem;
+        }
+        
+        .skill-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* ===== TESTIMONIALS SECTION ===== */
+        .testimonials {
+            padding: 100px 0;
+        }
+        
+        .testimonial-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-slide {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 3rem;
+            margin: 0 1rem;
+            box-shadow: var(--box-shadow);
+            border-left: 5px solid var(--accent-color);
+            display: none;
+            animation: fadeIn 1s ease;
+        }
+        
+        .testimonial-slide.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .testimonial-text {
+            font-size: 1.2rem;
+            font-style: italic;
+            margin-bottom: 2rem;
+            color: var(--text-color);
+        }
+        
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+        }
+        
+        .author-img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background-color: var(--secondary-color);
+            margin-right: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+        }
+        
+        .author-info h4 {
+            margin-bottom: 0.3rem;
+        }
+        
+        .author-info p {
+            margin-bottom: 0;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 2rem;
+            gap: 1rem;
+        }
+        
+        .slider-btn {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--text-light);
+            border: none;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .slider-btn.active {
+            background-color: var(--accent-color);
+            transform: scale(1.2);
+        }
+        
+        /* ===== ABOUT PAGE ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+        
+        .about-text h2 {
+            margin-bottom: 2rem;
+        }
+        
+        .about-text p {
+            margin-bottom: 1.5rem;
+        }
+        
+        .about-highlights {
+            margin-top: 2rem;
+        }
+        
+        .highlight-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 1.5rem;
+        }
+        
+        .highlight-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+        
+        .about-visual {
+            position: relative;
+        }
+        
+        .about-img-placeholder {
+            width: 100%;
+            height: 400px;
+            border-radius: var(--border-radius);
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            border: 2px solid var(--accent-color);
+            box-shadow: var(--box-shadow);
+        }
+        
+        .education-timeline {
+            margin-top: 4rem;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-left: 2rem;
+            margin-bottom: 2.5rem;
+        }
+        
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+            background-color: var(--accent-color);
+            left: 0;
+            top: 5px;
+        }
+        
+        .timeline-item:after {
+            content: '';
+            position: absolute;
+            width: 2px;
+            height: calc(100% + 1.5rem);
+            background-color: var(--text-light);
+            left: 6.5px;
+            top: 20px;
+            opacity: 0.3;
+        }
+        
+        .timeline-item:last-child:after {
+            display: none;
+        }
+        
+        .timeline-year {
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        /* ===== SKILLS PAGE ===== */
+        .skills-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 4rem;
+        }
+        
+        .skills-category {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--box-shadow);
+            transition: var(--transition);
+        }
+        
+        .skills-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .skills-category h3 {
+            color: var(--accent-color);
+            margin-bottom: 2rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .skills-category h3 i {
+            margin-right: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .skill-item {
+            margin-bottom: 1.8rem;
+        }
+        
+        .skill-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+        }
+        
+        .skill-name {
+            font-weight: 500;
+        }
+        
+        .skill-percent {
+            color: var(--accent-color);
+            font-weight: 600;
+        }
+        
+        .skill-bar {
+            width: 100%;
+            height: 10px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-color), var(--accent-light));
+            border-radius: 5px;
+            width: 0;
+            transition: width 1.5s ease;
+        }
+        
+        .skills-visual {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .skill-icon {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 1.5rem;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+        
+        .skill-icon:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-color);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .skill-icon i {
+            font-size: 2.5rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        /* ===== PROJECTS PAGE ===== */
+        .projects-filter {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-bottom: 3rem;
+        }
+        
+        .filter-btn {
+            padding: 8px 20px;
+            background-color: transparent;
+            color: var(--text-light);
+            border: 1px solid var(--text-light);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            border-color: var(--accent-color);
+        }
+        
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+        
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            box-shadow: var(--box-shadow);
+            border: 1px solid transparent;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .project-img {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .project-img:before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            animation: shimmer 2s infinite;
+        }
+        
+        .project-category {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .project-content {
+            padding: 1.5rem;
+        }
+        
+        .project-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .project-content p {
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-tag {
+            background-color: rgba(212, 175, 55, 0.1);
+            color: var(--accent-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+        
+        /* ===== CONTACT PAGE ===== */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+        
+        .contact-info h2 {
+            margin-bottom: 2rem;
+        }
+        
+        .contact-info p {
+            margin-bottom: 2.5rem;
+        }
+        
+        .contact-details {
+            margin-bottom: 3rem;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 1.5rem;
+            flex-shrink: 0;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background-color: rgba(212, 175, 55, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+        
+        .social-link:hover {
+            background-color: var(--accent-color);
+            color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+        
+        .contact-form {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2.5rem;
+            box-shadow: var(--box-shadow);
+        }
+        
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            background-color: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--border-radius);
+            color: var(--text-color);
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-color);
+        }
+        
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+        
+        .form-message {
+            margin-top: 1rem;
+            padding: 10px;
+            border-radius: var(--border-radius);
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .form-message.success {
+            background-color: rgba(46, 204, 113, 0.1);
+            color: #2ecc71;
+            border: 1px solid #2ecc71;
+            display: block;
+        }
+        
+        .form-message.error {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: #e74c3c;
+            border: 1px solid #e74c3c;
+            display: block;
+        }
+        
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: var(--primary-color);
+            padding: 80px 0 30px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-color);
+        }
+        
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+        
+        .footer-logo span {
+            color: var(--text-color);
+        }
+        
+        .footer-bio {
+            margin-bottom: 1.5rem;
+        }
+        
+        .footer-links ul {
+            list-style: none;
+        }
+        
+        .footer-links ul li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-links ul li a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+        
+        .footer-contact .contact-item {
+            margin-bottom: 1.2rem;
+        }
+        
+        .footer-contact .contact-icon {
+            width: 40px;
+            height: 40px;
+            font-size: 1rem;
+            margin-right: 1rem;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+        
+        /* ===== PAGE NAVIGATION ===== */
+        .page-navigation {
+            position: fixed;
+            top: 50%;
+            right: 30px;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .page-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--text-light);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .page-dot.active {
+            background-color: var(--accent-color);
+            transform: scale(1.3);
+        }
+        
+        .page-dot:hover {
+            background-color: var(--accent-color);
+        }
+        
+        .page-dot:after {
+            content: attr(data-title);
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: var(--primary-color);
+            color: var(--text-color);
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: var(--transition);
+            pointer-events: none;
+        }
+        
+        .page-dot:hover:after {
+            opacity: 1;
+            right: 25px;
+        }
+        
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            z-index: 2000;
+            overflow-y: auto;
+            padding: 20px;
+        }
+        
+        .modal-content {
+            background-color: var(--card-bg);
+            max-width: 800px;
+            margin: 50px auto;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            animation: modalFadeIn 0.5s ease;
+        }
+        
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .modal-header {
+            padding: 1.5rem 2rem;
+            background-color: var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .modal-header h3 {
+            margin-bottom: 0;
+            color: var(--accent-color);
+        }
+        
+        .close-modal {
+            background: none;
+            border: none;
+            color: var(--text-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+        
+        .modal-body {
+            padding: 2rem;
+        }
+        
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .about-content, .contact-content {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            
+            .profile-container {
+                width: 300px;
+                height: 300px;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .hamburger {
+                display: block;
+            }
+            
+            nav ul {
+                position: fixed;
+                top: 80px;
+                left: 0;
+                width: 100%;
+                background-color: var(--primary-color);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+                transform: translateY(-100%);
+                opacity: 0;
+                transition: var(--transition);
+                z-index: 1000;
+            }
+            
+            nav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+            }
+            
+            nav ul li {
+                margin: 1rem 0;
+            }
+            
+            .page-navigation {
+                display: none;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+            }
+            
+            section {
+                padding: 70px 0;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .profile-container {
+                width: 250px;
+                height: 250px;
+            }
+            
+            .skills-category, .contact-form {
+                padding: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Network Nodes Background Animation -->
+    <canvas id="network-canvas"></canvas>
+    
+    <!-- Header & Navigation -->
+    <header>
+        <div class="container header-container">
+            <a href="#home" class="logo">Enock<span>Odongo</span></a>
+            
+            <div class="hamburger" id="hamburger">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul id="nav-menu">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#skills" class="nav-link">Skills</a></li>
+                    <li><a href="#projects" class="nav-link">Projects</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#certifications" class="nav-link">Certifications</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+    
+    <!-- Page Navigation Dots -->
+    <div class="page-navigation">
+        <div class="page-dot active" data-title="Home" data-section="home"></div>
+        <div class="page-dot" data-title="About" data-section="about"></div>
+        <div class="page-dot" data-title="Skills" data-section="skills"></div>
+        <div class="page-dot" data-title="Projects" data-section="projects"></div>
+        <div class="page-dot" data-title="Contact" data-section="contact"></div>
+        <div class="page-dot" data-title="Certifications" data-section="certifications"></div>
+    </div>
+    
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Home Page -->
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <h1>Enock <span>Odongo</span></h1>
+                    <div class="title">Network Engineer | Cybersecurity Specialist | Database Professional</div>
+                    <p class="tagline">Building secure, efficient network infrastructures and database systems to protect digital assets and optimize performance.</p>
+                    
+                    <div class="hero-buttons">
+                        <a href="#projects" class="btn btn-primary">View My Work</a>
+                        <a href="tel:+254700000000" class="btn" id="call-now-btn">
+                            <i class="fas fa-phone-alt"></i> Call Now
+                        </a>
+                    </div>
+                    
+                    <div class="video-placeholder">
+                        <i class="fas fa-play-circle"></i>
+                    </div>
+                </div>
+                
+                <div class="hero-visual">
+                    <div class="profile-container">
+                        <div class="profile-img-placeholder">
+                            <i class="fas fa-user-shield"></i>
+                        </div>
+                        <div class="floating-element">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div class="floating-element">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="floating-element">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div class="floating-element">
+                            <i class="fas fa-code"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Quick Skills Section -->
+        <section class="quick-skills">
+            <div class="container">
+                <div class="skills-grid">
+                    <div class="skill-card">
+                        <i class="fas fa-network-wired"></i>
+                        <h3>Network Engineering</h3>
+                        <p>Designing and implementing robust network infrastructures</p>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <i class="fas fa-shield-alt"></i>
+                        <h3>Cybersecurity</h3>
+                        <p>Protecting systems from threats and vulnerabilities</p>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <i class="fas fa-database"></i>
+                        <h3>Database Management</h3>
+                        <p>Designing, implementing and optimizing database systems</p>
+                    </div>
+                    
+                    <div class="skill-card">
+                        <i class="fas fa-project-diagram"></i>
+                        <h3>Project Experience</h3>
+                        <p>Hands-on experience with real-world implementations</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Testimonials Section -->
+        <section class="testimonials">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Testimonials</h2>
+                </div>
+                
+                <div class="testimonial-container">
+                    <div class="testimonial-slider">
+                        <div class="testimonial-slide active">
+                            <p class="testimonial-text">"Enock demonstrated exceptional skill in designing our campus network infrastructure. His attention to security protocols and network optimization was impressive."</p>
+                            <div class="testimonial-author">
+                                <div class="author-img">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="author-info">
+                                    <h4>Dr. James Mwangi</h4>
+                                    <p>Professor of Computer Science, Moi University</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonial-slide">
+                            <p class="testimonial-text">"Working with Enock on our database migration project was a pleasure. His understanding of normalization and optimization techniques saved us considerable resources."</p>
+                            <div class="testimonial-author">
+                                <div class="author-img">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="author-info">
+                                    <h4>Sarah Chen</h4>
+                                    <p>IT Director, Tech Solutions Ltd</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="testimonial-slide">
+                            <p class="testimonial-text">"Enock's cybersecurity assessment for our financial systems was thorough and professional. He identified vulnerabilities we had overlooked and provided actionable solutions."</p>
+                            <div class="testimonial-author">
+                                <div class="author-img">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                <div class="author-info">
+                                    <h4>Robert Omondi</h4>
+                                    <p>CTO, SecureBank Kenya</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="slider-controls">
+                        <button class="slider-btn active" data-slide="0"></button>
+                        <button class="slider-btn" data-slide="1"></button>
+                        <button class="slider-btn" data-slide="2"></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Page -->
+        <section id="about">
+            <div class="container">
+                <div class="section-title">
+                    <h2>About Me</h2>
+                </div>
+                
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>I am a dedicated Network Engineer, Cybersecurity Specialist, and Database Professional with a passion for building secure, efficient digital infrastructures. My journey in technology began at Moi University in 2022, where I discovered my fascination with network systems and data protection.</p>
+                        
+                        <p>My professional philosophy centers on creating resilient systems that not only perform optimally but also withstand evolving security threats. I believe in a proactive approach to cybersecurity, where potential vulnerabilities are identified and mitigated before they can be exploited.</p>
+                        
+                        <div class="about-highlights">
+                            <div class="highlight-item">
+                                <div class="highlight-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div>
+                                    <h4>Education</h4>
+                                    <p>Bachelor of Science in Computer Networks and Cybersecurity, Moi University (2022-Present)</p>
+                                </div>
+                            </div>
+                            
+                            <div class="highlight-item">
+                                <div class="highlight-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div>
+                                    <h4>Leadership & Mentorship</h4>
+                                    <p>Peer Mentor in the University's Computer Science Department, guiding first-year students in networking fundamentals.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="highlight-item">
+                                <div class="highlight-icon">
+                                    <i class="fas fa-flask"></i>
+                                </div>
+                                <div>
+                                    <h4>Lab Experience</h4>
+                                    <p>Active member of the University's Cybersecurity Lab, participating in penetration testing exercises and security simulations.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-visual">
+                        <div class="about-img-placeholder"></div>
+                        
+                        <div class="education-timeline">
+                            <h3>Education Timeline</h3>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-year">2022</div>
+                                <h4>Started at Moi University</h4>
+                                <p>Began my degree in Computer Networks and Cybersecurity, focusing on network fundamentals and security principles.</p>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-year">2023</div>
+                                <h4>Cybersecurity Specialization</h4>
+                                <p>Advanced studies in penetration testing, firewall configuration, and security protocol implementation.</p>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-year">2024</div>
+                                <h4>Database Management</h4>
+                                <p>Comprehensive training in database design, implementation, and optimization with MySQL and SQL Server.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Skills Page -->
+        <section id="skills">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Technical Skills</h2>
+                </div>
+                
+                <div class="skills-content">
+                    <div class="skills-category">
+                        <h3><i class="fas fa-network-wired"></i> Network Engineering</h3>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">VLANs & Network Segmentation</span>
+                                <span class="skill-percent">95%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="95"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Routing & Switching</span>
+                                <span class="skill-percent">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="92"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Network Design & Implementation</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Packet Tracer & Network Simulation</span>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="88"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-category">
+                        <h3><i class="fas fa-shield-alt"></i> Cybersecurity</h3>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Firewall Configuration (ASA, Palo Alto)</span>
+                                <span class="skill-percent">93%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="93"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Penetration Testing & Vulnerability Assessment</span>
+                                <span class="skill-percent">89%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="89"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Security Protocol Implementation</span>
+                                <span class="skill-percent">91%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="91"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Attack Prevention & Mitigation</span>
+                                <span class="skill-percent">94%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="94"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-category">
+                        <h3><i class="fas fa-database"></i> Database Management</h3>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">MySQL Database Design & Administration</span>
+                                <span class="skill-percent">90%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="90"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Microsoft SQL Server</span>
+                                <span class="skill-percent">87%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="87"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Database Normalization & Optimization</span>
+                                <span class="skill-percent">92%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="92"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="skill-header">
+                                <span class="skill-name">Backup & Recovery Strategies</span>
+                                <span class="skill-percent">88%</span>
+                            </div>
+                            <div class="skill-bar">
+                                <div class="skill-progress" data-width="88"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="skills-visual">
+                        <div class="skill-icon">
+                            <i class="fab fa-cisco"></i>
+                            <p>Cisco</p>
+                        </div>
+                        
+                        <div class="skill-icon">
+                            <i class="fas fa-fire"></i>
+                            <p>Firewalls</p>
+                        </div>
+                        
+                        <div class="skill-icon">
+                            <i class="fas fa-server"></i>
+                            <p>Servers</p>
+                        </div>
+                        
+                        <div class="skill-icon">
+                            <i class="fas fa-lock"></i>
+                            <p>Encryption</p>
+                        </div>
+                        
+                        <div class="skill-icon">
+                            <i class="fab fa-linux"></i>
+                            <p>Linux</p>
+                        </div>
+                        
+                        <div class="skill-icon">
+                            <i class="fab fa-windows"></i>
+                            <p>Windows Server</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Projects Page -->
+        <section id="projects">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Projects Portfolio</h2>
+                </div>
+                
+                <div class="projects-filter">
+                    <button class="filter-btn active" data-filter="all">All Projects</button>
+                    <button class="filter-btn" data-filter="network">Network Design</button>
+                    <button class="filter-btn" data-filter="security">Security</button>
+                    <button class="filter-btn" data-filter="database">Databases</button>
+                    <button class="filter-btn" data-filter="web">Websites</button>
+                </div>
+                
+                <div class="projects-grid">
+                    <div class="project-card" data-category="network">
+                        <div class="project-img">
+                            <div class="project-category">Network Design</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Campus Network Infrastructure</h3>
+                            <p>Designed and implemented a secure, scalable network infrastructure for a university campus, including VLAN segmentation, routing protocols, and wireless access points.</p>
+                            
+                            <div class="project-tech">
+                                <span class="tech-tag">Cisco</span>
+                                <span class="tech-tag">VLANs</span>
+                                <span class="tech-tag">OSPF</span>
+                                <span class="tech-tag">Wireless</span>
+                            </div>
+                            
+                            <button class="btn view-project-btn" data-project="1">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-category="security">
+                        <div class="project-img">
+                            <div class="project-category">Security</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Enterprise Firewall Implementation</h3>
+                            <p>Configured and deployed Palo Alto firewalls for enterprise network security, including threat prevention, URL filtering, and VPN access for remote employees.</p>
+                            
+                            <div class="project-tech">
+                                <span class="tech-tag">Palo Alto</span>
+                                <span class="tech-tag">VPN</span>
+                                <span class="tech-tag">Threat Prevention</span>
+                                <span class="tech-tag">IDS/IPS</span>
+                            </div>
+                            
+                            <button class="btn view-project-btn" data-project="2">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-category="database">
+                        <div class="project-img">
+                            <div class="project-category">Databases</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Hospital Management Database System</h3>
+                            <p>Designed and implemented a normalized MySQL database for hospital management, including patient records, appointments, billing, and inventory tracking systems.</p>
+                            
+                            <div class="project-tech">
+                                <span class="tech-tag">MySQL</span>
+                                <span class="tech-tag">Normalization</span>
+                                <span class="tech-tag">Stored Procedures</span>
+                                <span class="tech-tag">Backup Strategy</span>
+                            </div>
+                            
+                            <button class="btn view-project-btn" data-project="3">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-category="web">
+                        <div class="project-img">
+                            <div class="project-category">Websites</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Secure E-Commerce Platform</h3>
+                            <p>Developed a secure e-commerce website with implemented SSL/TLS encryption, secure payment gateway integration, and protection against common web vulnerabilities.</p>
+                            
+                            <div class="project-tech">
+                                <span class="tech-tag">HTML/CSS/JS</span>
+                                <span class="tech-tag">SSL/TLS</span>
+                                <span class="tech-tag">OWASP</span>
+                                <span class="tech-tag">PHP</span>
+                            </div>
+                            
+                            <button class="btn view-project-btn" data-project="4">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-category="network">
+                        <div class="project-img">
+                            <div class="project-category">Network Design</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Small Business Network Solution</h3>
+                            <p>Designed and implemented a cost-effective network solution for a small business, including router configuration, switch setup, and basic security measures.</p>
+                            
+                            <div class="project-tech">
+                                <span class="tech-tag">Cisco</span>
+                                <span class="tech-tag">Routing</span>
+                                <span class="tech-tag">Switching</span>
+                                <span class="tech-tag">Basic Security</span>
+                            </div>
+                            
+                            <button class="btn view-project-btn" data-project="5">View Details</button>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card" data-category="security">
+                        <div class="project-img">
+                            <div class="project-category">Security</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Penetration Testing Lab</h3>
+                            <p>Created a controlled lab environment for penetration testing exercises, including vulnerable machines, network segmentation, and monitoring tools for security training.</p>
+                            
+                            <div class="project-tech">
+                                <span class="tech-tag">Kali Linux</span>
+                                <span class="tech-tag">Metasploit</span>
+                                <span class="tech-tag">Wireshark</span>
+                                <span class="tech-tag">Virtualization</span>
+                            </div>
+                            
+                            <button class="btn view-project-btn" data-project="6">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Contact Page -->
+        <section id="contact">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Get In Touch</h2>
+                </div>
+                
+                <div class="contact-content">
+                    <div class="contact-info">
+                        <h2>Let's Connect</h2>
+                        <p>I'm always open to discussing new opportunities, collaborations, or answering questions about network engineering, cybersecurity, or database projects.</p>
+                        
+                        <div class="contact-details">
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-envelope"></i>
+                                </div>
+                                <div>
+                                    <h4>Email</h4>
+                                    <p>enock.odongo@example.com</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-phone-alt"></i>
+                                </div>
+                                <div>
+                                    <h4>Phone</h4>
+                                    <p>+254 700 000 000</p>
+                                </div>
+                            </div>
+                            
+                            <div class="contact-item">
+                                <div class="contact-icon">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <h4>Location</h4>
+                                    <p>Eldoret, Kenya</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="social-links">
+                            <a href="https://linkedin.com" class="social-link" target="_blank">
+                                <i class="fab fa-linkedin-in"></i>
+                            </a>
+                            <a href="https://github.com" class="social-link" target="_blank">
+                                <i class="fab fa-github"></i>
+                            </a>
+                            <a href="https://twitter.com" class="social-link" target="_blank">
+                                <i class="fab fa-twitter"></i>
+                            </a>
+                            <a href="mailto:enock.odongo@example.com" class="social-link">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <div class="contact-form">
+                        <form id="contact-form">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" class="form-control" placeholder="Your Name" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" class="form-control" placeholder="your.email@example.com" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="subject">Subject</label>
+                                <input type="text" id="subject" class="form-control" placeholder="Project Inquiry" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="message">Message</label>
+                                <textarea id="message" class="form-control" placeholder="Your message here..." required></textarea>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-primary">Send Message</button>
+                            
+                            <div class="form-message" id="form-message"></div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Certifications Page -->
+        <section id="certifications">
+            <div class="container">
+                <div class="section-title">
+                    <h2>Certifications</h2>
+                </div>
+                
+                <div class="projects-grid">
+                    <div class="project-card">
+                        <div class="project-img">
+                            <div class="project-category">Cisco</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>CCNA (Cisco Certified Network Associate)</h3>
+                            <p>Validates the ability to install, configure, operate, and troubleshoot medium-size routed and switched networks.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Networking</span>
+                                <span class="tech-tag">Cisco</span>
+                                <span class="tech-tag">Routing & Switching</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-img">
+                            <div class="project-category">CompTIA</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>CompTIA Security+</h3>
+                            <p>Validates baseline skills necessary to perform core security functions and pursue an IT security career.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Security</span>
+                                <span class="tech-tag">Cybersecurity</span>
+                                <span class="tech-tag">CompTIA</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="project-card">
+                        <div class="project-img">
+                            <div class="project-category">Microsoft</div>
+                        </div>
+                        <div class="project-content">
+                            <h3>Microsoft Azure Fundamentals</h3>
+                            <p>Demonstrates foundational knowledge of cloud services and how those services are provided with Microsoft Azure.</p>
+                            <div class="project-tech">
+                                <span class="tech-tag">Cloud</span>
+                                <span class="tech-tag">Azure</span>
+                                <span class="tech-tag">Microsoft</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <div class="footer-logo">Enock<span>Odongo</span></div>
+                    <p class="footer-bio">Network Engineer, Cybersecurity Specialist, and Database Professional dedicated to building secure, efficient digital infrastructures.</p>
+                    
+                    <div class="social-links">
+                        <a href="https://linkedin.com" class="social-link" target="_blank">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://github.com" class="social-link" target="_blank">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://twitter.com" class="social-link" target="_blank">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <div class="footer-links">
+                        <ul>
+                            <li><a href="#home">Home</a></li>
+                            <li><a href="#about">About</a></li>
+                            <li><a href="#skills">Skills</a></li>
+                            <li><a href="#projects">Projects</a></li>
+                            <li><a href="#contact">Contact</a></li>
+                            <li><a href="#certifications">Certifications</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="footer-contact">
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                            <div>
+                                <p>enock.odongo@example.com</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-phone-alt"></i>
+                            </div>
+                            <div>
+                                <p>+254 700 000 000</p>
+                            </div>
+                        </div>
+                        
+                        <div class="contact-item">
+                            <div class="contact-icon">
+                                <i class="fas fa-map-marker-alt"></i>
+                            </div>
+                            <div>
+                                <p>Eldoret, Kenya</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Enock Odongo. All Rights Reserved.</p>
+                <p>Designed with <i class="fas fa-heart" style="color: #e74c3c;"></i> and <i class="fas fa-code" style="color: var(--accent-color);"></i></p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- Project Details Modal -->
+    <div class="modal" id="project-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modal-title">Project Details</h3>
+                <button class="close-modal" id="close-modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Modal content will be dynamically inserted here -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GLOBAL VARIABLES =====
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageDots = document.querySelectorAll('.page-dot');
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+        const callNowBtn = document.getElementById('call-now-btn');
+        const projectModal = document.getElementById('project-modal');
+        const closeModalBtn = document.getElementById('close-modal');
+        const viewProjectBtns = document.querySelectorAll('.view-project-btn');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const projectCards = document.querySelectorAll('.project-card');
+        const contactForm = document.getElementById('contact-form');
+        const formMessage = document.getElementById('form-message');
+        const sliderBtns = document.querySelectorAll('.slider-btn');
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const skillProgressBars = document.querySelectorAll('.skill-progress');
+        
+        // ===== NETWORK BACKGROUND CANVAS ANIMATION =====
+        function initNetworkAnimation() {
+            const canvas = document.getElementById('network-canvas');
+            const ctx = canvas.getContext('2d');
+            
+            // Set canvas dimensions
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            
+            // Node class for network animation
+            class Node {
+                constructor(x, y, radius, speedX, speedY) {
+                    this.x = x;
+                    this.y = y;
+                    this.radius = radius;
+                    this.speedX = speedX;
+                    this.speedY = speedY;
+                    this.originalX = x;
+                    this.originalY = y;
+                }
+                
+                update() {
+                    // Move node
+                    this.x += this.speedX;
+                    this.y += this.speedY;
+                    
+                    // Bounce off walls
+                    if (this.x <= 0 || this.x >= canvas.width) this.speedX = -this.speedX;
+                    if (this.y <= 0 || this.y >= canvas.height) this.speedY = -this.speedY;
+                    
+                    // Keep nodes within bounds
+                    this.x = Math.max(0, Math.min(canvas.width, this.x));
+                    this.y = Math.max(0, Math.min(canvas.height, this.y));
+                }
+                
+                draw() {
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    ctx.fillStyle = 'rgba(212, 175, 55, 0.8)';
+                    ctx.fill();
+                    ctx.closePath();
+                }
+            }
+            
+            // Create nodes
+            const nodes = [];
+            const nodeCount = 20;
+            
+            for (let i = 0; i < nodeCount; i++) {
+                const radius = Math.random() * 3 + 1;
+                const x = Math.random() * canvas.width;
+                const y = Math.random() * canvas.height;
+                const speedX = (Math.random() - 0.5) * 0.5;
+                const speedY = (Math.random() - 0.5) * 0.5;
+                
+                nodes.push(new Node(x, y, radius, speedX, speedY));
+            }
+            
+            // Draw connections between nodes
+            function drawConnections() {
+                for (let i = 0; i < nodes.length; i++) {
+                    for (let j = i + 1; j < nodes.length; j++) {
+                        const dx = nodes[i].x - nodes[j].x;
+                        const dy = nodes[i].y - nodes[j].y;
+                        const distance = Math.sqrt(dx * dx + dy * dy);
+                        
+                        // Draw line if nodes are close enough
+                        if (distance < 150) {
+                            ctx.beginPath();
+                            ctx.moveTo(nodes[i].x, nodes[i].y);
+                            ctx.lineTo(nodes[j].x, nodes[j].y);
+                            ctx.strokeStyle = `rgba(212, 175, 55, ${0.2 * (1 - distance/150)})`;
+                            ctx.lineWidth = 0.5;
+                            ctx.stroke();
+                            ctx.closePath();
+                        }
+                    }
+                }
+            }
+            
+            // Animation loop
+            function animate() {
+                // Clear canvas with slight fade effect
+                ctx.fillStyle = 'rgba(2, 12, 27, 0.05)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                
+                // Update and draw nodes
+                nodes.forEach(node => {
+                    node.update();
+                    node.draw();
+                });
+                
+                // Draw connections
+                drawConnections();
+                
+                // Continue animation
+                requestAnimationFrame(animate);
+            }
+            
+            // Start animation
+            animate();
+            
+            // Resize canvas on window resize
+            window.addEventListener('resize', () => {
+                canvas.width = window.innerWidth;
+                canvas.height = window.innerHeight;
+            });
+        }
+        
+        // ===== SMOOTH SCROLL NAVIGATION =====
+        function setupSmoothScroll() {
+            // Handle navigation link clicks
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    
+                    const targetId = link.getAttribute('href');
+                    const targetSection = document.querySelector(targetId);
+                    
+                    // Close mobile menu if open
+                    if (navMenu.classList.contains('active')) {
+                        navMenu.classList.remove('active');
+                        hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                    }
+                    
+                    // Scroll to section
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active nav link
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    link.classList.add('active');
+                    
+                    // Update page dots
+                    updatePageDots(targetId.substring(1));
+                });
+            });
+            
+            // Handle page dot clicks
+            pageDots.forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const sectionId = dot.getAttribute('data-section');
+                    const targetSection = document.getElementById(sectionId);
+                    
+                    // Scroll to section
+                    window.scrollTo({
+                        top: targetSection.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Update active nav link
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.classList.add('active');
+                        }
+                    });
+                    
+                    // Update page dots
+                    updatePageDots(sectionId);
+                });
+            });
+        }
+        
+        // ===== UPDATE ACTIVE PAGE DOTS =====
+        function updatePageDots(activeSectionId) {
+            pageDots.forEach(dot => {
+                dot.classList.remove('active');
+                if (dot.getAttribute('data-section') === activeSectionId) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+        
+        // ===== STICKY HEADER & ACTIVE SECTION DETECTION =====
+        function setupScrollEffects() {
+            let lastScrollTop = 0;
+            const header = document.querySelector('header');
+            
+            window.addEventListener('scroll', () => {
+                // Sticky header
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > 100) {
+                    header.style.padding = '10px 0';
+                    header.style.boxShadow = '0 5px 20px rgba(2, 12, 27, 0.7)';
+                } else {
+                    header.style.padding = '20px 0';
+                    header.style.boxShadow = '0 5px 20px rgba(2, 12, 27, 0.7)';
+                }
+                
+                lastScrollTop = scrollTop;
+                
+                // Active section detection
+                let currentSection = '';
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop - 100;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (scrollTop >= sectionTop && scrollTop < sectionTop + sectionHeight) {
+                        currentSection = section.getAttribute('id');
+                    }
+                });
+                
+                // Update active nav link
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${currentSection}`) {
+                        link.classList.add('active');
+                    }
+                });
+                
+                // Update page dots
+                if (currentSection) {
+                    updatePageDots(currentSection);
+                }
+                
+                // Animate skill bars when in view
+                if (currentSection === 'skills') {
+                    animateSkillBars();
+                }
+            });
+        }
+        
+        // ===== MOBILE MENU TOGGLE =====
+        function setupMobileMenu() {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+                
+                if (navMenu.classList.contains('active')) {
+                    hamburger.innerHTML = '<i class="fas fa-times"></i>';
+                } else {
+                    hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                }
+            });
+            
+            // Close menu when clicking a link
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                    hamburger.innerHTML = '<i class="fas fa-bars"></i>';
+                });
+            });
+        }
+        
+        // ===== CALL NOW BUTTON FUNCTIONALITY =====
+        function setupCallButton() {
+            callNowBtn.addEventListener('click', (e) => {
+                // If on mobile, initiate call
+                if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+                    window.location.href = 'tel:+254700000000';
+                } else {
+                    // If on desktop, show phone number
+                    e.preventDefault();
+                    alert('Call +254 700 000 000 to reach Enock Odongo');
+                }
+            });
+        }
+        
+        // ===== PROJECT FILTERING =====
+        function setupProjectFiltering() {
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    filterBtns.forEach(button => button.classList.remove('active'));
+                    
+                    // Add active class to clicked button
+                    btn.classList.add('active');
+                    
+                    const filterValue = btn.getAttribute('data-filter');
+                    
+                    // Show/hide projects based on filter
+                    projectCards.forEach(card => {
+                        if (filterValue === 'all' || card.getAttribute('data-category') === filterValue) {
+                            card.style.display = 'block';
+                            setTimeout(() => {
+                                card.style.opacity = '1';
+                                card.style.transform = 'translateY(0)';
+                            }, 10);
+                        } else {
+                            card.style.opacity = '0';
+                            card.style.transform = 'translateY(20px)';
+                            setTimeout(() => {
+                                card.style.display = 'none';
+                            }, 300);
+                        }
+                    });
+                });
+            });
+        }
+        
+        // ===== PROJECT MODAL FUNCTIONALITY =====
+        function setupProjectModals() {
+            // Project data
+            const projects = {
+                1: {
+                    title: "Campus Network Infrastructure",
+                    category: "Network Design",
+                    description: "Designed and implemented a secure, scalable network infrastructure for a university campus with over 5,000 users. The project included multiple buildings across campus with varying network requirements.",
+                    details: `
+                        <p><strong>Challenge:</strong> The university needed a modern network infrastructure to support academic and administrative functions across multiple buildings, with varying security requirements for different departments.</p>
+                        
+                        <p><strong>Solution:</strong> Designed a hierarchical network model with core, distribution, and access layers. Implemented VLAN segmentation to separate traffic for different departments (administration, faculty, students, guests). Configured OSPF routing protocol for efficient path selection and redundancy.</p>
+                        
+                        <p><strong>Key Features:</strong></p>
+                        <ul>
+                            <li>VLAN segmentation for security and traffic management</li>
+                            <li>OSPF routing for optimal path selection</li>
+                            <li>Wireless network with multiple access points for full campus coverage</li>
+                            <li>QoS implementation for prioritizing academic traffic</li>
+                            <li>Network monitoring with SNMP and syslog</li>
+                        </ul>
+                        
+                        <p><strong>Technologies Used:</strong> Cisco switches and routers, VLANs, OSPF, Wireless Controllers, Packet Tracer for simulation, Wireshark for traffic analysis.</p>
+                        
+                        <p><strong>Results:</strong> Improved network performance by 40%, reduced security incidents by 60%, and provided scalable infrastructure for future expansion.</p>
+                    `,
+                    technologies: ["Cisco", "VLANs", "OSPF", "Wireless", "QoS", "SNMP"]
+                },
+                2: {
+                    title: "Enterprise Firewall Implementation",
+                    category: "Security",
+                    description: "Configured and deployed Palo Alto firewalls for enterprise network security, protecting critical business assets from external threats.",
+                    details: `
+                        <p><strong>Challenge:</strong> A medium-sized enterprise needed comprehensive network security to protect sensitive customer data and business operations from increasing cyber threats.</p>
+                        
+                        <p><strong>Solution:</strong> Implemented Palo Alto next-generation firewalls with advanced threat prevention capabilities. Configured security policies, URL filtering, and VPN access for remote employees. Set up intrusion prevention system (IPS) and anti-malware protection.</p>
+                        
+                        <p><strong>Key Features:</strong></p>
+                        <ul>
+                            <li>Next-generation firewall with application identification and control</li>
+                            <li>Threat prevention with regularly updated signatures</li>
+                            <li>URL filtering for productivity and security</li>
+                            <li>Site-to-site and remote access VPN</li>
+                            <li>High availability with active/passive failover</li>
+                        </ul>
+                        
+                        <p><strong>Technologies Used:</strong> Palo Alto firewalls, GlobalProtect VPN, Threat Prevention, URL Filtering, Panorama for centralized management.</p>
+                        
+                        <p><strong>Results:</strong> Blocked 99.8% of malicious traffic, reduced successful phishing attempts by 85%, and provided secure remote access for all employees.</p>
+                    `,
+                    technologies: ["Palo Alto", "VPN", "Threat Prevention", "IDS/IPS", "Firewall"]
+                },
+                3: {
+                    title: "Hospital Management Database System",
+                    category: "Databases",
+                    description: "Designed and implemented a normalized MySQL database for hospital management, handling patient records, appointments, billing, and inventory.",
+                    details: `
+                        <p><strong>Challenge:</strong> A local hospital needed a modern database system to replace paper-based records and disparate digital systems that couldn't communicate with each other.</p>
+                        
+                        <p><strong>Solution:</strong> Designed a fully normalized relational database following 3NF principles. Created tables for patients, staff, appointments, treatments, billing, and inventory. Implemented stored procedures for common operations and triggers for data integrity.</p>
+                        
+                        <p><strong>Key Features:</strong></p>
+                        <ul>
+                            <li>Normalized database design (3NF) to eliminate redundancy</li>
+                            <li>Stored procedures for common operations like patient admission</li>
+                            <li>Automated backup strategy with point-in-time recovery</li>
+                            <li>Reporting views for management dashboards</li>
+                            <li>Role-based access control for data security</li>
+                        </ul>
+                        
+                        <p><strong>Technologies Used:</strong> MySQL, Database Normalization, Stored Procedures, Triggers, Backup Strategy, phpMyAdmin.</p>
+                        
+                        <p><strong>Results:</strong> Reduced data redundancy by 90%, improved query performance by 70%, and provided reliable data backup and recovery system.</p>
+                    `,
+                    technologies: ["MySQL", "Normalization", "Stored Procedures", "Backup Strategy", "Database Design"]
+                },
+                4: {
+                    title: "Secure E-Commerce Platform",
+                    category: "Websites",
+                    description: "Developed a secure e-commerce website with implemented SSL/TLS encryption, secure payment gateway integration, and protection against common web vulnerabilities.",
+                    details: `
+                        <p><strong>Challenge:</strong> An online retailer needed a secure e-commerce platform that could handle customer payments safely while protecting against common web vulnerabilities.</p>
+                        
+                        <p><strong>Solution:</strong> Developed a custom e-commerce website with security as a primary focus. Implemented SSL/TLS encryption for all data transmission, integrated with a secure payment gateway, and applied OWASP security principles to protect against common attacks.</p>
+                        
+                        <p><strong>Key Features:</strong></p>
+                        <ul>
+                            <li>SSL/TLS encryption for secure data transmission</li>
+                            <li>Secure payment gateway integration</li>
+                            <li>Protection against SQL injection and XSS attacks</li>
+                            <li>CSRF tokens for form submission protection</li>
+                            <li>Secure session management</li>
+                        </ul>
+                        
+                        <p><strong>Technologies Used:</strong> HTML/CSS/JavaScript, PHP, MySQL, SSL/TLS, OWASP Security Principles, Payment Gateway API.</p>
+                        
+                        <p><strong>Results:</strong> Processed over 500 transactions monthly with zero security breaches, achieved PCI DSS compliance, and improved customer trust in the platform.</p>
+                    `,
+                    technologies: ["HTML/CSS/JS", "SSL/TLS", "OWASP", "PHP", "MySQL", "Security"]
+                },
+                5: {
+                    title: "Small Business Network Solution",
+                    category: "Network Design",
+                    description: "Designed and implemented a cost-effective network solution for a small business, including router configuration, switch setup, and basic security measures.",
+                    details: `
+                        <p><strong>Challenge:</strong> A small business with 15 employees needed an affordable yet reliable network solution to support daily operations and future growth.</p>
+                        
+                        <p><strong>Solution:</strong> Designed a simple but effective network architecture using consumer-grade equipment configured for business use. Set up a router with firewall capabilities, configured a switch for wired connections, and implemented a wireless network with guest isolation.</p>
+                        
+                        <p><strong>Key Features:</strong></p>
+                        <ul>
+                            <li>Router with firewall and VPN capabilities</li>
+                            <li>Managed switch for network segmentation</li>
+                            <li>Secure wireless network with guest isolation</li>
+                            <li>Basic QoS for prioritizing business applications</li>
+                            <li>Network documentation for future maintenance</li>
+                        </ul>
+                        
+                        <p><strong>Technologies Used:</strong> Consumer-grade router with OpenWRT, Managed switch, Wireless access points, Basic firewall rules.</p>
+                        
+                        <p><strong>Results:</strong> Provided reliable network connectivity at 1/3 the cost of enterprise solutions, with basic security measures that protected against common threats.</p>
+                    `,
+                    technologies: ["Routing", "Switching", "Basic Security", "Wireless", "QoS"]
+                },
+                6: {
+                    title: "Penetration Testing Lab",
+                    category: "Security",
+                    description: "Created a controlled lab environment for penetration testing exercises, including vulnerable machines, network segmentation, and monitoring tools for security training.",
+                    details: `
+                        <p><strong>Challenge:</strong> Needed a safe environment to practice penetration testing techniques without risking real systems or breaking laws.</p>
+                        
+                        <p><strong>Solution:</strong> Built a virtual lab environment using VMware with intentionally vulnerable machines, network segmentation to simulate different network zones, and monitoring tools to observe attacks.</p>
+                        
+                        <p><strong>Key Features:</strong></p>
+                        <ul>
+                            <li>Multiple vulnerable machines (Metasploitable, DVWA, etc.)</li>
+                            <li>Network segmentation to simulate DMZ and internal networks</li>
+                            <li>Kali Linux for attack tools</li>
+                            <li>Security monitoring with Security Onion</li>
+                            <li>Documented exercises and learning outcomes</li>
+                        </ul>
+                        
+                        <p><strong>Technologies Used:</strong> VMware, Kali Linux, Metasploit, Vulnerable VMs, Wireshark, Security Onion.</p>
+                        
+                        <p><strong>Results:</strong> Developed practical penetration testing skills in a safe environment, understood attacker techniques and defenses, and prepared for security certification exams.</p>
+                    `,
+                    technologies: ["Kali Linux", "Metasploit", "Wireshark", "Virtualization", "Security"]
+                }
+            };
+            
+            // Open modal when project button is clicked
+            viewProjectBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const projectId = btn.getAttribute('data-project');
+                    const project = projects[projectId];
+                    
+                    if (project) {
+                        document.getElementById('modal-title').textContent = project.title;
+                        
+                        let techTags = '';
+                        project.technologies.forEach(tech => {
+                            techTags += `<span class="tech-tag">${tech}</span>`;
+                        });
+                        
+                        document.getElementById('modal-body').innerHTML = `
+                            <div class="project-category" style="display: inline-block; margin-bottom: 1rem;">${project.category}</div>
+                            <p><strong>Description:</strong> ${project.description}</p>
+                            ${project.details}
+                            <div class="project-tech" style="margin-top: 2rem;">
+                                ${techTags}
+                            </div>
+                        `;
+                        
+                        projectModal.style.display = 'block';
+                        document.body.style.overflow = 'hidden';
+                    }
+                });
+            });
+            
+            // Close modal
+            closeModalBtn.addEventListener('click', () => {
+                projectModal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            });
+            
+            // Close modal when clicking outside
+            window.addEventListener('click', (e) => {
+                if (e.target === projectModal) {
+                    projectModal.style.display = 'none';
+                    document.body.style.overflow = 'auto';
+                }
+            });
+        }
+        
+        // ===== CONTACT FORM VALIDATION =====
+        function setupContactForm() {
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Get form values
+                const name = document.getElementById('name').value.trim();
+                const email = document.getElementById('email').value.trim();
+                const subject = document.getElementById('subject').value.trim();
+                const message = document.getElementById('message').value.trim();
+                
+                // Simple validation
+                if (!name || !email || !subject || !message) {
+                    showFormMessage('Please fill in all fields.', 'error');
+                    return;
+                }
+                
+                if (!isValidEmail(email)) {
+                    showFormMessage('Please enter a valid email address.', 'error');
+                    return;
+                }
+                
+                // Simulate form submission (in a real application, this would be an AJAX request)
+                showFormMessage('Message sent successfully! I will get back to you soon.', 'success');
+                
+                // Reset form
+                contactForm.reset();
+                
+                // Hide message after 5 seconds
+                setTimeout(() => {
+                    formMessage.style.display = 'none';
+                }, 5000);
+            });
+        }
+        
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+        
+        function showFormMessage(text, type) {
+            formMessage.textContent = text;
+            formMessage.className = 'form-message ' + type;
+            formMessage.style.display = 'block';
+        }
+        
+        // ===== TESTIMONIAL SLIDER =====
+        function setupTestimonialSlider() {
+            let currentSlide = 0;
+            
+            function showSlide(index) {
+                // Hide all slides
+                testimonialSlides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+                
+                // Remove active class from all buttons
+                sliderBtns.forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                
+                // Show selected slide
+                testimonialSlides[index].classList.add('active');
+                
+                // Activate corresponding button
+                sliderBtns[index].classList.add('active');
+                
+                currentSlide = index;
+            }
+            
+            // Add click events to slider buttons
+            sliderBtns.forEach((btn, index) => {
+                btn.addEventListener('click', () => {
+                    showSlide(index);
+                });
+            });
+            
+            // Auto-advance slides every 5 seconds
+            setInterval(() => {
+                let nextSlide = currentSlide + 1;
+                if (nextSlide >= testimonialSlides.length) {
+                    nextSlide = 0;
+                }
+                showSlide(nextSlide);
+            }, 5000);
+        }
+        
+        // ===== ANIMATE SKILL BARS =====
+        function animateSkillBars() {
+            skillProgressBars.forEach(bar => {
+                const width = bar.getAttribute('data-width');
+                
+                // Only animate if not already animated
+                if (!bar.classList.contains('animated')) {
+                    bar.style.width = width + '%';
+                    bar.classList.add('animated');
+                }
+            });
+        }
+        
+        // ===== INITIALIZE EVERYTHING =====
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize network animation
+            initNetworkAnimation();
+            
+            // Setup all functionalities
+            setupSmoothScroll();
+            setupScrollEffects();
+            setupMobileMenu();
+            setupCallButton();
+            setupProjectFiltering();
+            setupProjectModals();
+            setupContactForm();
+            setupTestimonialSlider();
+            
+            // Animate skill bars on page load if skills section is visible
+            const skillsSection = document.getElementById('skills');
+            const skillsSectionTop = skillsSection.offsetTop;
+            const windowHeight = window.innerHeight;
+            
+            if (skillsSectionTop < windowHeight) {
+                animateSkillBars();
+            }
+            
+            // Update copyright year
+            document.querySelector('.footer-bottom p').innerHTML = `&copy; ${new Date().getFullYear()} Enock Odongo. All Rights Reserved.`;
+        });
+    </script>
+</body>
+</html>
